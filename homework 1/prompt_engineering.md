@@ -1,10 +1,9 @@
 ### Prompt Engineering Concepts
 
-Prompt Engineering Concepts
 
 In this homework, one model (openai/gpt-4o-mini) plays four different experts: Database Read Expert, Database Write Expert, Content Expert and Orchestrator. The only thing that changes between them is the system prompt. Each prompt is built from the shared MASTER_TEMPLATE in llm.py, using the values stored in the llm_roles table. Below are three prompt engineering techniques I used to build these prompts, and how well each one worked.
 
-1. Role prompting with a reusable template
+### 1. Role prompting with a reusable template
 
 What it is: Give the model a clear identity and area of expertise before the task, so it behaves like a specialist and not a general chatbot.
 
@@ -23,7 +22,7 @@ Effectiveness: High. With the same model and the same user message, each role ga
 
 Limitation: The role line alone was not enough to control the output format. Without the strict instructions in technique 2, the model still sometimes added explanations around its SQL.
 
-2. Strict output-format constraints (structured output)
+### 2. Strict output-format constraints (structured output)
 
 What it is: Tell the model exactly what shape the answer must have, because the program, not a person, reads the response.
 
@@ -38,7 +37,7 @@ Effectiveness: Essential. Without the format rules, the output could not be pars
 
 Limitation: The model does not always obey. It can still wrap its answer in a markdown code fence. I also added safety checks in code and did not rely on the prompt alone: execute_read_query() refuses anything that does not start with SELECT, and execute_write_action() catches errors and returns "Operation was unsuccessful."
 
-3. Few-shot examples plus background context
+### 3. Few-shot examples plus background context
 
 What it is: Show the model a worked example of the input and the expected output, and give it the facts it needs (like the database schema) so it does not have to guess.
 
@@ -55,7 +54,7 @@ Effectiveness: Very high for the Orchestrator. The one compound example was enou
 
 Limitation: The model can copy an example too closely. It may reuse the example's skill level, or match names exactly (WHERE name = 'MSU') when the real name in the database is longer, which returns no rows. Using examples that look like the real data, or asking for LIKE matching, would help.
 
-Summary
+### Summary
 Technique	Main benefit	Effectiveness
 Role prompting + shared template	One model behaves as four distinct experts; roles live in the database	High
 Strict output format	Responses can be run as SQL, Python, or a plan	Essential, but needs code-side checks
